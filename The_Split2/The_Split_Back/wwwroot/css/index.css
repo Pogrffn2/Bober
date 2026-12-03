@@ -1,0 +1,454 @@
+﻿/* ======================================================= */
+/* 1. БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ ЦВЕТОВ (VALORANT HUD) */
+/* ======================================================= */
+:root {
+    --bg-page: #101311;
+    --bg-card: #0d0f0e;
+    --border-card: #343a35;
+    --text-main: #f0eee7;
+    --text-muted: #848b82;
+    --accent-color: #ff6838;
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-hover: 0 15px 40px rgba(255, 104, 56, 0.2);
+    --bg-taste: #141715;
+}
+
+body.light-theme {
+    --bg-page: #101311;
+    --bg-card: #f0eee7;
+    --border-card: #c3c0b5;
+    --text-main: #171916;
+    --text-muted: #45463d;
+    --accent-color: #ff6838;
+    --shadow-card: 0 10px 35px rgba(0, 0, 0, 0.6);
+    --shadow-hover: 0 15px 45px rgba(255, 104, 56, 0.35);
+    --bg-taste: #e5e3dc;
+}
+
+body.dark-theme {
+    --bg-page: #101311;
+    --bg-card: #0d0f0e;
+    --border-card: #343a35;
+    --text-main: #f0eee7;
+    --text-muted: #848b82;
+    --accent-color: #a6aaa1;
+    --shadow-card: 0 10px 35px rgba(0, 0, 0, 0.7);
+    --shadow-hover: 0 15px 45px rgba(166, 170, 161, 0.25);
+    --bg-taste: #111413;
+}
+
+/* ======================================================= */
+/* 2. ЭКРАН ВЫБОРА СТОРОНЫ (ТАКТИЧЕСКИЕ ШТОРКИ)            */
+/* ======================================================= */
+.split-menu-wrapper {
+    min-height: calc(100vh - 75px);
+    position: relative;
+    font-family: 'Manrope', sans-serif;
+    background-color: #101311;
+    overflow-x: hidden;
+}
+
+.split-gates {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 75px);
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 10;
+}
+
+.gate {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+/* Левая шторка: Светлая сторона (#f0eee7 + оранжевый #ff6838) */
+.light-gate {
+    background-color: #f0eee7;
+    color: #171916;
+    border-right: 2px solid #ff6838;
+}
+
+    .light-gate:hover {
+        background-color: #e5e3dc;
+    }
+
+/* Правая шторка: Тёмная сторона (#0d0f0e + стальной #a6aaa1) */
+.dark-gate {
+    background-color: #0d0f0e;
+    color: #f0eee7;
+    border-left: 1px solid #343a35;
+}
+
+    .dark-gate:hover {
+        background-color: #141715;
+        box-shadow: inset 20px 0 60px rgba(0, 0, 0, 0.6);
+    }
+
+.gate-content {
+    text-align: center;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.gate:hover .gate-content {
+    transform: translateY(-4px);
+}
+
+.gate-icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.gate-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.light-gate .gate-title {
+    color: #171916;
+}
+
+.dark-gate .gate-title {
+    color: #f0eee7;
+}
+
+.gate-desc {
+    opacity: 0.85;
+    padding: 0 20px;
+    font-size: 0.95rem !important;
+    line-height: 1.7 !important;
+}
+
+.light-gate .gate-desc {
+    color: #45463d;
+}
+
+.dark-gate .gate-desc {
+    color: #a6aaa1;
+}
+
+/* Тактические кнопки входа на шторках */
+.gate-btn {
+    padding: 14px 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border-radius: 0px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.light-gate .gate-btn {
+    background: #ff6838;
+    border: 1px solid #ff6838;
+    color: #161512;
+}
+
+.light-gate:hover .gate-btn {
+    background: #ff835b;
+    border-color: #ff835b;
+    box-shadow: 0 0 20px rgba(255, 104, 56, 0.4);
+}
+
+.dark-gate .gate-btn {
+    background: transparent;
+    border: 1px solid #a6aaa1;
+    color: #f0eee7;
+}
+
+.dark-gate:hover .gate-btn {
+    background: #f0eee7;
+    border-color: #f0eee7;
+    color: #101311;
+    box-shadow: 0 0 20px rgba(240, 238, 231, 0.25);
+}
+
+.gates-opened .light-gate {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.gates-opened .dark-gate {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+/* ======================================================= */
+/* 3. ОСНОВНОЙ БЛОК МЕНЮ И НАВИГАЦИЯ                       */
+/* ======================================================= */
+body.light-theme,
+body.dark-theme {
+    background-color: var(--bg-page) !important;
+}
+
+.menu-content-block {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.hidden-content {
+    opacity: 0;
+    display: none;
+}
+
+.fade-in-content {
+    display: block;
+    opacity: 1;
+}
+
+.menu-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #343a35;
+    padding-bottom: 20px;
+}
+
+.back-to-gates-btn {
+    background: transparent;
+    color: #848b82;
+    border: 1px solid #343a35;
+    padding: 10px 20px;
+    border-radius: 0px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .back-to-gates-btn:hover {
+        border-color: #ff6838;
+        color: #f0eee7;
+    }
+
+.dynamic-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: 3px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.light-title {
+    color: #ff6838;
+}
+
+.dark-title {
+    color: #f0eee7;
+    text-shadow: 0 0 15px rgba(166, 170, 161, 0.25);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 35px 25px;
+    padding-bottom: 60px;
+}
+
+.details-nav-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* ======================================================= */
+/* 4. КОМПОНЕНТ КАРТОЧКИ НАПИТКА (В СТИЛЕ КАРТОЧЕК АГЕНТОВ) */
+/* ======================================================= */
+.drink-card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-card) !important;
+    border-left: 3px solid var(--accent-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 0px !important;
+    box-shadow: var(--shadow-card) !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.2s ease, box-shadow 0.3s ease !important;
+}
+
+.mix-card-wrapper:hover .drink-card {
+    transform: translateY(-6px) !important;
+    border-color: var(--accent-color) !important;
+    box-shadow: var(--shadow-hover) !important;
+    z-index: 5 !important;
+}
+
+/* МЕДИА-ЗОНА */
+.card-media-toggle-zone {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    display: block;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.card-image-box {
+    width: 100%;
+    height: 100%;
+    background-color: #171916 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+    .card-image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.4s ease;
+    }
+
+.mix-card-wrapper:hover .card-image-box img {
+    transform: scale(1.04);
+}
+
+.badge-side {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #101311;
+    color: #ff6838;
+    border: 1px solid #343a35;
+    padding: 4px 10px;
+    border-radius: 0px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    z-index: 5;
+}
+
+body.dark-theme .badge-side {
+    color: #a6aaa1;
+}
+
+/* ОПИСАНИЕ ВКУСА (ИЗНАНКА КАРТОЧКИ) */
+.card-taste-box {
+    display: none !important;
+    width: 100%;
+    height: 100%;
+    padding: 22px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+    .card-taste-box.active-text {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: space-between;
+        background-color: var(--bg-taste) !important;
+    }
+
+.letter-title {
+    margin: 0 0 8px 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.letter-text {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-main);
+}
+
+.tap-hint {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ТЕКСТОВАЯ ЗОНА */
+.card-content {
+    padding: 18px 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.char-name-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.drink-name-label {
+    font-family: 'Oswald', sans-serif;
+    margin: 6px 0 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+/* ФУТЕР КАРТОЧКИ */
+.card-footer-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    border-top: 1px solid var(--border-card);
+    padding-top: 12px;
+}
+
+.drink-price-label {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--text-main);
+}
+
+.flip-trigger-btn {
+    background: transparent;
+    border: 1px solid var(--border-card);
+    padding: 6px 12px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+    .flip-trigger-btn:hover {
+        border-color: var(--accent-color);
+        color: var(--text-main);
+    }

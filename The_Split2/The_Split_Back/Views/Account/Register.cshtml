@@ -1,0 +1,63 @@
+﻿@model WebApplication7.Models.AccountViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="main-content-container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="login-card-layout">
+        <h2>Регистрация</h2>
+        <p class="subtitle-text">Создайте новый аккаунт</p>
+
+        <!-- Вывод ошибок, если логин уже занят в базе данных -->
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" style="list-style-type: none; padding-left: 0;"></div>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+            <table class="table-auth">
+                <tr>
+                    <td><label for="Username">Логин:</label></td>
+                    <td>
+                        <input asp-for="Username" class="form-control" placeholder="Придумайте логин" />
+                        <span asp-validation-for="Username" style="font-size: 0.8rem;"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="Email">Email:</label></td>
+                    <td>
+                        <input asp-for="Email" class="form-control" placeholder="user@example.com" />
+                        <span asp-validation-for="Email" style="font-size: 0.8rem;"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="Password">Пароль:</label></td>
+                    <td>
+                        <input asp-for="Password" class="form-control" placeholder="Придумайте пароль" />
+                        <span asp-validation-for="Password" style="font-size: 0.8rem;"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="ConfirmPassword">Повтор:</label></td>
+                    <td>
+                        <input asp-for="ConfirmPassword" class="form-control" placeholder="Повторите пароль" />
+                        <span asp-validation-for="ConfirmPassword" style="font-size: 0.8rem;"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit" class="w-100">СОЗДАТЬ</button></td>
+                </tr>
+            </table>
+        </form>
+
+        <div class="login-redirect-footer">
+            <span>Уже есть аккаунт?</span>
+            <a asp-controller="Account" asp-action="Login" class="back-link">Войти</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Подключаем библиотеки моментальной проверки jQuery в браузере -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

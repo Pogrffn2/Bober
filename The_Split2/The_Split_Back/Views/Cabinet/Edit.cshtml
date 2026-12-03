@@ -1,0 +1,96 @@
+﻿@using WebApplication7.Models
+@{
+    bool isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isAdmin ? "Редактировать напиток" : "Редактировать отзыв";
+    var prod = ViewBag.ProductModel as Product;
+    var rev = ViewBag.ReviewModel as Review;
+    var productsList = ViewBag.ProductsList as List<Product> ?? new List<Product>();
+}
+
+<div class="cabinet-wrapper">
+    <div class="hud-cabinet-grid">
+        <partial name="_CabinetSidebar" />
+
+        <section class="hud-work-panel">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code">@(isAdmin ? "DATABASE // UPDATE PRODUCT" : "REVIEWS // UPDATE")</div>
+                    <h2>@(isAdmin ? $"Редактировать: {prod?.DrinkName}" : "Изменить отзыв")</h2>
+                </div>
+            </div>
+
+            @if (isAdmin && prod != null)
+            {
+                <form asp-action="Edit" method="post" class="hud-form-grid">
+                    <input type="hidden" name="Id" value="@prod.Id" />
+                    <input type="hidden" name="UserId" value="@prod.UserId" />
+
+                    <div class="input-field-group">
+                        <label>Персонаж (CharacterName)</label>
+                        <input name="CharacterName" value="@prod.CharacterName" class="form-control" required />
+                    </div>
+                    <div class="input-field-group">
+                        <label>Название напитка (DrinkName)</label>
+                        <input name="DrinkName" value="@prod.DrinkName" class="form-control" required />
+                    </div>
+                    <div class="input-field-group">
+                        <label>Сторона (Category)</label>
+                        <select name="Category" class="form-control" required>
+                            <option value="light" selected="@(prod.Category == "light")">Светлая сторона (light)</option>
+                            <option value="dark" selected="@(prod.Category == "dark")">Тёмная сторона (dark)</option>
+                        </select>
+                    </div>
+                    <div class="input-field-group">
+                        <label>Цена (Price)</label>
+                        <input name="Price" value="@prod.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" type="number" step="0.01" class="form-control" required />
+                    </div>
+                    <div class="input-field-group hud-form-full">
+                        <label>Описание внешнего вида (ViewDescription)</label>
+                        <textarea name="ViewDescription" class="form-control" rows="2" required>@prod.ViewDescription</textarea>
+                    </div>
+                    <div class="input-field-group hud-form-full">
+                        <label>Профиль вкуса (TasteDescription)</label>
+                        <textarea name="TasteDescription" class="form-control" rows="2" required>@prod.TasteDescription</textarea>
+                    </div>
+                    <div class="hud-form-full d-flex gap-2 justify-content-end mt-2">
+                        <a asp-action="MyItems" class="split-btn split-btn-outline">Отмена</a>
+                        <button type="submit" class="split-btn">Обновить запись</button>
+                    </div>
+                </form>
+            }
+            else if (rev != null)
+            {
+                <form asp-action="Edit" method="post" class="hud-form-grid">
+                    <input type="hidden" name="Id" value="@rev.Id" />
+
+                    <div class="input-field-group">
+                        <label>Напиток</label>
+                        <select name="ProductId" class="form-control" required>
+                            @foreach (var p in productsList)
+                            {
+                                <option value="@p.Id" selected="@(p.Id == rev.ProductId)">@p.DrinkName (@p.CharacterName)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="input-field-group">
+                        <label>Оценка (от 1 до 5)</label>
+                        <select name="Rating" class="form-control" required>
+                            @for (int i = 5; i >= 1; i--)
+                            {
+                                <option value="@i" selected="@(i == rev.Rating)">@i ★</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="input-field-group hud-form-full">
+                        <label>Текст отзыва</label>
+                        <textarea name="Comment" class="form-control" rows="3" required>@rev.Comment</textarea>
+                    </div>
+                    <div class="hud-form-full d-flex gap-2 justify-content-end mt-2">
+                        <a asp-action="MyItems" class="split-btn split-btn-outline">Отмена</a>
+                        <button type="submit" class="split-btn">Сохранить изменения</button>
+                    </div>
+                </form>
+            }
+        </section>
+    </div>
+</div>

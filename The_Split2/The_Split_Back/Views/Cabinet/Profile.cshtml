@@ -1,0 +1,45 @@
+﻿@model WebApplication7.Models.User
+@{
+    ViewData["Title"] = "Мой профиль";
+}
+
+<div class="cabinet-wrapper">
+    <div class="hud-cabinet-grid">
+        <partial name="_CabinetSidebar" />
+
+        <section class="hud-work-panel">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code">ACCOUNT // PROFILE</div>
+                    <h2>Личные данные</h2>
+                </div>
+                <div class="split-badge-info" style="margin: 0;">
+                    Дата регистрации: <strong>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</strong>
+                </div>
+            </div>
+
+            @if (ViewBag.SuccessMessage != null)
+            {
+                <div class="split-badge-info">@ViewBag.SuccessMessage</div>
+            }
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2" style="font-size: 12px;"></div>
+
+            <form asp-action="Profile" method="post" class="hud-form-grid">
+                <input type="hidden" asp-for="CreatedAt" />
+
+                <div class="input-field-group">
+                    <label>Логин (Username)</label>
+                    <input asp-for="Username" class="form-control" required />
+                </div>
+                <div class="input-field-group">
+                    <label>Email</label>
+                    <input asp-for="Email" type="email" class="form-control" />
+                </div>
+
+                <div class="hud-form-full mt-2">
+                    <button type="submit" class="split-btn">Сохранить изменения</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Styles/DrinkSelectMenu.css";
+import AuthCluster from "./Cabinet/AuthCluster";
+
 
 export default function DrinkSelectMenu() {
   const navigate = useNavigate();
@@ -78,6 +80,7 @@ export default function DrinkSelectMenu() {
         
         <div className="header-navigation-block">
           <div className="top-label">ВЫБОР КОКТЕЙЛЕЙ · ХАБ</div>
+          <AuthCluster showNotification={showNotification} />
         </div>
       </header>
 

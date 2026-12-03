@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - The Split Bar</title>
+
+    <!-- Подключение шрифтов Oswald и Manrope -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication7.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Section1", required: false)
+</head>
+<body>
+    <header class="topbar" style="padding: 18px 40px; margin-bottom: 0; max-width: 100%; box-sizing: border-box;">
+        <!-- Левая сторона: Логотип и Главная страница -->
+        <div style="display: flex; align-items: center; gap: 30px;">
+            <a class="brand" asp-controller="Products" asp-action="Index" style="text-decoration: none;">THE SPLIT<span>//</span></a>
+            <a class="val-auth-btn" asp-controller="Products" asp-action="Index" style="text-decoration: none;">ГЛАВНАЯ</a>
+        </div>
+
+        <!-- Правая сторона: Навигация аккаунта и админ-панель -->
+        <div class="val-auth-cluster">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="val-auth-btn" asp-controller="Cabinet" asp-action="MyItems" style="text-decoration: none; border-color: #ff6838 !important; color: #ff6838 !important;">АДМИН ПАНЕЛЬ</a>
+                }
+                <a class="val-auth-btn val-cabinet-btn" asp-controller="Cabinet" asp-action="Index" style="text-decoration: none;">ЛИЧНЫЙ КАБИНЕТ</a>
+                <a class="val-auth-btn" asp-controller="Account" asp-action="Logout" style="text-decoration: none;">ВЫХОД</a>
+            }
+            else
+            {
+                <a class="val-auth-btn" asp-controller="Account" asp-action="Register" style="text-decoration: none;">РЕГИСТРАЦИЯ</a>
+                <a class="val-auth-btn" asp-controller="Account" asp-action="Login" style="text-decoration: none;">ВХОД</a>
+            }
+        </div>
+    </header>
+
+    <div class="container-fluid p-0">
+        <main class="main-content-container" role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

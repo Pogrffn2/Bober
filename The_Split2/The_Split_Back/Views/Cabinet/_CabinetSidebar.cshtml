@@ -1,0 +1,46 @@
+﻿@{
+    string username = User.Identity?.Name ?? "User";
+    string firstLetter = username.Length > 0 ? username.Substring(0, 1).ToUpper() : "U";
+    bool isAdmin = User.IsInRole("Admin");
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+
+<aside class="hud-profile-panel">
+    <div class="hud-avatar-box">
+        <div class="hud-avatar-letter">@firstLetter</div>
+        <div class="hud-user-meta">
+            <h3>@username</h3>
+            <span class="hud-role-tag @(isAdmin ? "is-admin" : "")">
+                @(isAdmin ? "ADMIN // FULL ACCESS" : "USER // STANDARD")
+            </span>
+        </div>
+    </div>
+
+    <nav class="hud-sidebar-nav">
+        <a asp-action="Index" class="hud-nav-item @(currentAction == "Index" ? "active" : "")">
+            <span>01 // Главная ЛК</span>
+            <span>→</span>
+        </a>
+        <a asp-action="MyItems" class="hud-nav-item @(currentAction == "MyItems" || currentAction == "Edit" ? "active" : "")">
+            <span>02 // @(isAdmin ? "База напитков" : "Мои отзывы")</span>
+            <span>→</span>
+        </a>
+        <a asp-action="Create" class="hud-nav-item @(currentAction == "Create" ? "active" : "")">
+            <span>03 // @(isAdmin ? "Добавить напиток" : "Написать отзыв")</span>
+            <span>+</span>
+        </a>
+        <a asp-action="Profile" class="hud-nav-item @(currentAction == "Profile" ? "active" : "")">
+            <span>04 // Личный профиль</span>
+            <span>→</span>
+        </a>
+        <a asp-action="ChangePassword" class="hud-nav-item @(currentAction == "ChangePassword" ? "active" : "")">
+            <span>05 // Смена пароля</span>
+            <span>→</span>
+        </a>
+    </nav>
+
+
+    <a asp-controller="Account" asp-action="Logout" class="split-btn split-btn-danger" style="width: 100%;">
+        ВЫЙТИ ИЗ АККАУНТА
+    </a>
+</aside>

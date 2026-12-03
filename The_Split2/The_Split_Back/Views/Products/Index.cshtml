@@ -1,0 +1,112 @@
+﻿@model List<WebApplication7.Models.Product>
+
+@{
+    ViewData["Title"] = "The Split Bar — Меню";
+}
+
+@section Section1
+{
+    <!-- Подключаем ваши стили из wwwroot/css/index.css -->
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <script src="~/js/Index.js" asp-append-version="true"></script>
+}
+
+<!-- КОРНЕВОЙ БЛОК МЕНЮ -->
+<div class="split-menu-wrapper">
+
+    <!-- ======================================================= -->
+    <!-- 1. ЭКРАН С ДВУМЯ ШТОРКАМИ (Отображается по умолчанию)  -->
+    <!-- ======================================================= -->
+    <div id="splitGates" class="split-gates">
+
+        <!-- Левая шторка: Светлая сторона -->
+        <div class="gate light-gate" onclick="chooseSide('light')">
+            <div class="gate-content" style="max-width: 80%;">
+                <span class="gate-icon">☀️</span>
+                <h2 class="gate-title">Светлая сторона</h2>
+                <p class="gate-desc" style="line-height: 1.6; font-size: 1.05rem; margin-bottom: 30px;">
+                    Ваш выбор, если хочется чего-то освежающего. Здесь собраны более лёгкие, слабоалкогольные миксы и авторские безалкогольные напитки с понятными, чистыми и цитрусовыми вкусами.
+                </p>
+                <button class="gate-btn">Войти</button>
+            </div>
+        </div>
+
+        <!-- Правая шторка: Тёмная сторона -->
+        <div class="gate dark-gate" onclick="chooseSide('dark')">
+            <div class="gate-content" style="max-width: 80%;">
+                <span class="gate-icon">🌙</span>
+                <h2 class="gate-title">Тёмная сторона</h2>
+                <p class="gate-desc" style="line-height: 1.6; font-size: 1.05rem; margin-bottom: 30px;">
+                    Ваш выбор для глубокого погружения в ночь. Меню для тех, кто предпочитает крепкий выдержанный алкоголь, плотные, обволакивающие текстуры, жгучие или экстремально кислые вкусы.
+                </p>
+                <button class="gate-btn">Погрузиться</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- 2. ЭКРАН С ПЛАШКАМИ (Изначально скрыт, плавно всплывает)-->
+    <!-- ======================================================= -->
+    <div id="menuContent" class="menu-content-block hidden-content">
+
+        <!-- Шапка меню с кнопкой возврата к шторкам -->
+        <div class="menu-nav-bar">
+            <button class="back-to-gates-btn" onclick="resetGates()">← Назад к выбору стороны</button>
+            <h1 id="menuMainTitle" class="dynamic-title">🌓 МЕНЮ</h1>
+        </div>
+
+        <!-- Сетка из плашек (по 3 в ряд) -->
+        <div class="menu-grid">
+            @foreach (var item in Model)
+            {
+                <div class="mix-card-wrapper" data-side="@item.Category">
+
+                    <div class="drink-card" id="card-@item.Id">
+
+                        <!-- ВЕРХНИЙ БЛОК: Клик по нему ведет на страницу Details в ProductController -->
+                        <div class="card-media-toggle-zone">
+                            <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" class="details-nav-link">
+
+
+                                <!-- Элемент 1: Изображение коктейля (видимо по умолчанию) -->
+                                <div id="img-box-@item.Id" class="card-image-box" style="background-color: #abb5ca; display: flex;">
+                                    <img src="~/images/@(item.CharacterName).jpg" alt="@item.DrinkName" onload="this.style.opacity=1" onerror="handleImageError(this, '@item.Id');" />
+                                    <span class="badge-side">@item.CategoryBadge</span>
+                                </div>
+
+                                <!-- Элемент 2: Описание вкуса (изначально скрыто) -->
+                                <div id="taste-box-@item.Id" class="card-taste-box">
+                                    <h4 class="letter-title">Профиль вкуса:</h4>
+                                    <p class="letter-text">@item.TasteDescription</p>
+                                    <span class="tap-hint">Кликните, чтобы открыть страницу коктейля</span>
+                                </div>
+
+                            </a>
+                        </div>
+
+                        <!-- НИЖНИЙ БЛОК: Контентная зона карточки -->
+                        <div class="card-content">
+                            <!-- Добавлен явный роутинг на контроллер товаров -->
+                            <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" class="details-nav-link">
+                                <div>
+                                    <span class="char-name-label">@item.CharacterName</span>
+                                    <h3 class="drink-name-label">@item.DrinkName</h3>
+                                </div>
+                            </a>
+
+                            <div class="card-footer-box">
+                                <span class="drink-price-label">@item.Price.ToString("0") ₽</span>
+                                <button type="button" class="flip-trigger-btn" id="btn-@item.Id" onclick="toggleCardContent('@item.Id')">Подробнее</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        </div>
+
+    </div>
+
+</div>

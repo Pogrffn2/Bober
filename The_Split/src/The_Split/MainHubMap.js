@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Styles/MainHubStyle.css";
+import AuthCluster from "./Cabinet/AuthCluster";
 
-export default function MainHub() {
+export default function MainHub() { 
   const navigate = useNavigate();
   const [entered, setEntered] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -14,7 +15,10 @@ export default function MainHub() {
         <section className="map-screen">
           <header className="topbar">
             <div className="brand">SPLIT<span>®</span></div>
-            <div className="top-label">ТОКИО · ЯПОНИЯ</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+              <div className="top-label">ТОКИО · ЯПОНИЯ</div>
+              <AuthCluster />
+            </div>
           </header>
 
           <div className="map-heading">
@@ -96,7 +100,10 @@ export default function MainHub() {
         <section className="bar-screen">
           <nav className="bar-nav">
             <button className="back-button" onClick={() => setEntered(false)}>← НАЗАД К КАРТЕ</button>
-            <div className="brand">SPLIT<span>®</span></div>
+            <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+              <AuthCluster />
+              <div className="brand">SPLIT<span>®</span></div>
+            </div>
           </nav>
 
           <div className="bar-content">

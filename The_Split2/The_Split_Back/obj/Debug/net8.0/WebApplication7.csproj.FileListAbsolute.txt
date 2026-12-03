@@ -1,0 +1,106 @@
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\appsettings.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\WebApplication7.staticwebassets.runtime.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\WebApplication7.exe
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\WebApplication7.deps.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\WebApplication7.runtimeconfig.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\WebApplication7.dll
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\bin\Debug\net8.0\WebApplication7.pdb
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.AssemblyInfoInputs.cache
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.AssemblyInfo.cs
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.csproj.CoreCompileInputs.cache
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.RazorAssemblyInfo.cache
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.RazorAssemblyInfo.cs
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets\msbuild.WebApplication7.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets\msbuild.build.WebApplication7.props
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.WebApplication7.props
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.WebApplication7.props
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\scopedcss\bundle\WebApplication7.styles.css
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\scopedcss\projectbundle\WebApplication7.bundle.scp.css
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.dll
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\refint\WebApplication7.dll
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.pdb
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\WebApplication7.genruntimeconfig.cache
+C:\Users\Взрослая академия\source\repos\WebApplication7\WebApplication7\obj\Debug\net8.0\ref\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\appsettings.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\WebApplication7.staticwebassets.runtime.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\WebApplication7.exe
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\WebApplication7.deps.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\WebApplication7.runtimeconfig.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\WebApplication7.pdb
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\System.Data.SqlClient.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.csproj.AssemblyReference.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.AssemblyInfoInputs.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.AssemblyInfo.cs
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.csproj.CoreCompileInputs.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.RazorAssemblyInfo.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.RazorAssemblyInfo.cs
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets\msbuild.WebApplication7.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets\msbuild.build.WebApplication7.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.WebApplication7.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.WebApplication7.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\scopedcss\bundle\WebApplication7.styles.css
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\scopedcss\projectbundle\WebApplication7.bundle.scp.css
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebAppli.3A2E5FF3.Up2Date
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\refint\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.pdb
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\WebApplication7.genruntimeconfig.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The Split Back\obj\Debug\net8.0\ref\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\appsettings.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\WebApplication7.staticwebassets.runtime.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\WebApplication7.exe
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\WebApplication7.deps.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\WebApplication7.runtimeconfig.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\WebApplication7.pdb
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\System.Data.SqlClient.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.csproj.AssemblyReference.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.AssemblyInfoInputs.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.AssemblyInfo.cs
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.csproj.CoreCompileInputs.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.RazorAssemblyInfo.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.RazorAssemblyInfo.cs
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets\msbuild.WebApplication7.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets\msbuild.build.WebApplication7.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.WebApplication7.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.WebApplication7.props
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\scopedcss\bundle\WebApplication7.styles.css
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\scopedcss\projectbundle\WebApplication7.bundle.scp.css
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebAppli.3A2E5FF3.Up2Date
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\refint\WebApplication7.dll
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.pdb
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\WebApplication7.genruntimeconfig.cache
+C:\Users\Взрослая академия\Desktop\The Split Back\The_Split_Back\obj\Debug\net8.0\ref\WebApplication7.dll

@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Личный кабинет";
+    bool isAdmin = User.IsInRole("Admin");
+    int count = ViewBag.MyItemsCount ?? ViewBag.AllItemsCount ?? 0;
+}
+
+<div class="cabinet-wrapper">
+    <div class="hud-cabinet-grid">
+        <partial name="_CabinetSidebar" />
+
+        <section class="hud-work-panel">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code">TERMINAL // OVERVIEW</div>
+                    <h2>Добро пожаловать, @User.Identity?.Name</h2>
+                </div>
+                <div class="split-badge-info" style="margin: 0;">
+                    У вас <strong>@count</strong> @(isAdmin ? "напитков в базе" : "отзывов")
+                </div>
+            </div>
+
+            <div class="hud-tiles-grid">
+                <a asp-action="MyItems" class="hud-tile">
+                    <div>
+                        <div class="hud-tile-code">MOD // 01 — @(isAdmin ? "DATABASE" : "REVIEWS")</div>
+                        <h4 class="hud-tile-title">@(isAdmin ? "Управление напитками" : "Мои отзывы")</h4>
+                        <p class="hud-tile-desc">
+                            @(isAdmin ? "Просмотр, редактирование и удаление всех позиций барной карты." : "Просмотр, редактирование и удаление ваших отзывов о напитках.")
+                        </p>
+                    </div>
+                </a>
+
+                <a asp-action="Create" class="hud-tile">
+                    <div>
+                        <div class="hud-tile-code">MOD // 02 — NEW ENTRY</div>
+                        <h4 class="hud-tile-title">@(isAdmin ? "+ Добавить напиток" : "+ Написать отзыв")</h4>
+                        <p class="hud-tile-desc">
+                            @(isAdmin ? "Создание новой авторской позиции для Светлой или Тёмной стороны." : "Выберите напиток из меню и поделитесь впечатлениями.")
+                        </p>
+                    </div>
+                </a>
+
+                <a asp-action="Profile" class="hud-tile">
+                    <div>
+                        <div class="hud-tile-code">MOD // 03 — ACCOUNT</div>
+                        <h4 class="hud-tile-title">Личный профиль</h4>
+                        <p class="hud-tile-desc">Редактирование логина, email и просмотр даты регистрации.</p>
+                    </div>
+                </a>
+
+                <a asp-action="ChangePassword" class="hud-tile">
+                    <div>
+                        <div class="hud-tile-code">MOD // 04 — SECURITY</div>
+                        <h4 class="hud-tile-title">Смена пароля</h4>
+                        <p class="hud-tile-desc">Обновление ключа доступа с криптографическим хешированием.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+</div>

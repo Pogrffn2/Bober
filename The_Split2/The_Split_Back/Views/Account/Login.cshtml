@@ -1,0 +1,43 @@
+﻿@model WebApplication7.Models.AccountViewModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<div class="main-content-container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="login-card-layout">
+        <h2>Вход в аккаунт</h2>
+        <p class="subtitle-text">Добро пожаловать обратно</p>
+
+        <!-- Вывод ошибок, если логин или пароль неверные -->
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" style="list-style-type: none; padding-left: 0;"></div>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+            <table class="table-auth">
+                <tr>
+                    <td><label for="Username">Логин:</label></td>
+                    <td>
+                        <input asp-for="Username" class="form-control" placeholder="Введите логин" required />
+                        <span asp-validation-for="Username" class="text-danger" style="font-size: 0.8rem;"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="Password">Пароль:</label></td>
+                    <td>
+                        <input asp-for="Password" class="form-control" placeholder="Введите пароль" required />
+                        <span asp-validation-for="Password" class="text-danger" style="font-size: 0.8rem;"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit" class="w-100">ВОЙТИ</button></td>
+                </tr>
+            </table>
+        </form>
+
+        <div class="login-redirect-footer">
+            <span>Ещё нет аккаунта?</span>
+            <a asp-controller="Account" asp-action="Register" class="back-link">Регистрация</a>
+        </div>
+    </div>
+</div>

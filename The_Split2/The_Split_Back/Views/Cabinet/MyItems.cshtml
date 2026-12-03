@@ -1,0 +1,89 @@
+﻿@using WebApplication7.Models
+@{
+    ViewData["Title"] = User.IsInRole("Admin") ? "База напитков" : "Мои отзывы";
+    bool isAdmin = User.IsInRole("Admin");
+    var products = ViewBag.Products as List<Product> ?? new List<Product>();
+    var reviews = ViewBag.Reviews as List<Review> ?? new List<Review>();
+}
+
+<div class="cabinet-wrapper">
+    <div class="hud-cabinet-grid">
+        <partial name="_CabinetSidebar" />
+
+        <section class="hud-work-panel">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code">@(isAdmin ? "DATABASE // PRODUCTS" : "ACCOUNT // MY REVIEWS")</div>
+                    <h2>@(isAdmin ? "Управление напитками" : "Мои отзывы")</h2>
+                </div>
+                <a asp-action="Create" class="split-btn">@(isAdmin ? "+ Добавить напиток" : "+ Написать отзыв")</a>
+            </div>
+
+            @if (isAdmin)
+            {
+                <table class="split-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Персонаж</th>
+                            <th>Напиток</th>
+                            <th>Сторона</th>
+                            <th>Цена</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in products)
+                        {
+                            bool isLight = item.Category?.ToLower().Contains("light") == true;
+                            <tr>
+                                <td><strong>#@item.Id</strong></td>
+                                <td>@item.CharacterName</td>
+                                <td>@item.DrinkName</td>
+                                <td><span class="side-pill @(isLight ? "light" : "dark")">@item.Category</span></td>
+                                <td><strong>@item.Price.ToString("0") ₽</strong></td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="split-btn split-btn-outline" style="padding: 5px 10px; font-size: 10px;">Изменить</a>
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Удалить напиток @item.DrinkName?');">
+                                        <button type="submit" class="split-btn split-btn-danger" style="padding: 5px 10px; font-size: 10px;">Удалить</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <table class="split-table">
+                    <thead>
+                        <tr>
+                            <th>Напиток</th>
+                            <th>Оценка</th>
+                            <th>Комментарий</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var rev in reviews)
+                        {
+                            <tr>
+                                <td><strong>@rev.DrinkName</strong></td>
+                                <td style="color: #ff6838; font-weight: bold;">@rev.Rating / 5 ★</td>
+                                <td>@rev.Comment</td>
+                                <td style="font-size: 11px; color: #848b82;">@rev.CreatedAt.ToString("dd.MM.yyyy")</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@rev.Id" class="split-btn split-btn-outline" style="padding: 5px 10px; font-size: 10px;">Изменить</a>
+                                    <form asp-action="Delete" asp-route-id="@rev.Id" method="post" style="display:inline;" onsubmit="return confirm('Удалить этот отзыв?');">
+                                        <button type="submit" class="split-btn split-btn-danger" style="padding: 5px 10px; font-size: 10px;">Удалить</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+    </div>
+</div>

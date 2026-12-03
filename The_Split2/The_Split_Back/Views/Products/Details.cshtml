@@ -1,0 +1,105 @@
+﻿@model WebApplication7.Models.Product
+@using WebApplication7.Models
+@{
+    ViewData["Title"] = Model.DrinkName;
+    var reviews = ViewBag.Reviews as List<Review> ?? new List<Review>();
+    bool isLight = Model.Category?.ToLower().Contains("light") == true;
+    double avgRating = reviews.Count > 0 ? reviews.Average(r => r.Rating) : 0;
+}
+
+<div class="cabinet-wrapper">
+    <div style="width: 100%; max-width: 950px; display: flex; flex-direction: column; gap: 30px;">
+
+        <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
+        <div>
+            <a asp-action="Index" class="split-btn split-btn-outline">← НАЗАД В МЕНЮ</a>
+        </div>
+
+        <!-- КАРТОЧКА НАПИТКА -->
+        <section class="hud-work-panel" style="border-top-color: @(isLight ? "#ff6838" : "#a6aaa1");">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code" style="color: @(isLight ? "#ff6838" : "#a6aaa1");">
+                        @Model.CategoryBadge // @Model.CharacterName
+                    </div>
+                    <h2 style="font-size: 32px; margin-top: 4px;">@Model.DrinkName</h2>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 800; color: #f0eee7;">
+                        @Model.Price.ToString("0") ₽
+                    </div>
+                    @if (reviews.Count > 0)
+                    {
+                        <div style="font-size: 11px; color: #ff6838; font-weight: 700; letter-spacing: 1px;">
+                            РЕЙТИНГ: @avgRating.ToString("0.0") / 5 ★ (@reviews.Count)
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="hud-form-grid">
+                <div style="background: #141715; border: 1px solid #343a35; padding: 20px;">
+                    <div class="hud-section-code" style="margin-bottom: 8px;">ВНЕШНИЙ ВИД И ПОДАЧА</div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #e9e6dd;">@Model.ViewDescription</p>
+                </div>
+
+                <div style="background: #141715; border: 1px solid #343a35; padding: 20px;">
+                    <div class="hud-section-code" style="margin-bottom: 8px;">ПРОФИЛЬ ВКУСА</div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #e9e6dd;">@Model.TasteDescription</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК ОТЗЫВОВ ПОСЕТИТЕЛЕЙ -->
+        <section class="hud-work-panel">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code">COMMUNITY // FEEDBACK</div>
+                    <h2>Отзывы гостей (@reviews.Count)</h2>
+                </div>
+                @if (User.Identity != null && User.Identity.IsAuthenticated && !User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Cabinet" asp-action="Create" class="split-btn">+ ОСТАВИТЬ ОТЗЫВ</a>
+                }
+                else if (User.Identity == null || !User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Account" asp-action="Login" class="split-btn split-btn-outline">ВОЙТИ, ЧТОБЫ ОЦЕНИТЬ</a>
+                }
+            </div>
+
+            @if (reviews.Count == 0)
+            {
+                <div class="split-badge-info" style="margin-bottom: 0;">
+                    Для этого напитка пока нет отзывов. Станьте первым, кто оценит вкус!
+                </div>
+            }
+            else
+            {
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    @foreach (var rev in reviews)
+                    {
+                        <div style="background: #141715; border: 1px solid #343a35; border-left: 3px solid #ff6838; padding: 18px 22px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <strong style="font-family: 'Oswald', sans-serif; letter-spacing: 1px; font-size: 15px; text-transform: uppercase;">
+                                        @rev.Username
+                                    </strong>
+                                    <span style="color: #ff6838; font-weight: 700; font-size: 13px;">
+                                        @rev.Rating / 5 ★
+                                    </span>
+                                </div>
+                                <span style="font-size: 11px; color: #848b82;">
+                                    @rev.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                </span>
+                            </div>
+                            <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #e9e6dd;">
+                                @rev.Comment
+                            </p>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+    </div>
+</div>

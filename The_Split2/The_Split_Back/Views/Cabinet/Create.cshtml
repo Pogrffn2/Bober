@@ -1,0 +1,90 @@
+﻿@using WebApplication7.Models
+@{
+    bool isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isAdmin ? "Добавить напиток" : "Написать отзыв";
+    var productsList = ViewBag.ProductsList as List<Product> ?? new List<Product>();
+}
+
+<div class="cabinet-wrapper">
+    <div class="hud-cabinet-grid">
+        <partial name="_CabinetSidebar" />
+
+        <section class="hud-work-panel">
+            <div class="hud-section-header">
+                <div>
+                    <div class="hud-section-code">@(isAdmin ? "DATABASE // INSERT PRODUCT" : "REVIEWS // NEW")</div>
+                    <h2>@(isAdmin ? "Новый напиток" : "Оставить отзыв о напитке")</h2>
+                </div>
+            </div>
+
+            @if (isAdmin)
+            {
+                <form asp-action="Create" method="post" class="hud-form-grid">
+                    <div class="input-field-group">
+                        <label>Персонаж (CharacterName)</label>
+                        <input name="CharacterName" class="form-control" required />
+                    </div>
+                    <div class="input-field-group">
+                        <label>Название напитка (DrinkName)</label>
+                        <input name="DrinkName" class="form-control" required />
+                    </div>
+                    <div class="input-field-group">
+                        <label>Сторона (Category)</label>
+                        <select name="Category" class="form-control" required>
+                            <option value="light">Светлая сторона (light)</option>
+                            <option value="dark">Тёмная сторона (dark)</option>
+                        </select>
+                    </div>
+                    <div class="input-field-group">
+                        <label>Цена (Price)</label>
+                        <input name="Price" type="number" step="0.01" class="form-control" required />
+                    </div>
+                    <div class="input-field-group hud-form-full">
+                        <label>Описание внешнего вида (ViewDescription)</label>
+                        <textarea name="ViewDescription" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="input-field-group hud-form-full">
+                        <label>Профиль вкуса (TasteDescription)</label>
+                        <textarea name="TasteDescription" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="hud-form-full d-flex gap-2 justify-content-end mt-2">
+                        <a asp-action="MyItems" class="split-btn split-btn-outline">Отмена</a>
+                        <button type="submit" class="split-btn">Сохранить в базу</button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <form asp-action="Create" method="post" class="hud-form-grid">
+                    <div class="input-field-group">
+                        <label>Выберите напиток из меню</label>
+                        <select name="ProductId" class="form-control" required>
+                            @foreach (var p in productsList)
+                            {
+                                <option value="@p.Id">@p.DrinkName (@p.CharacterName)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="input-field-group">
+                        <label>Оценка (от 1 до 5)</label>
+                        <select name="Rating" class="form-control" required>
+                            <option value="5">5 ★ — Шедевр</option>
+                            <option value="4">4 ★ — Отлично</option>
+                            <option value="3">3 ★ — Нормально</option>
+                            <option value="2">2 ★ — Слабо</option>
+                            <option value="1">1 ★ — Не понравилось</option>
+                        </select>
+                    </div>
+                    <div class="input-field-group hud-form-full">
+                        <label>Ваш отзыв</label>
+                        <textarea name="Comment" class="form-control" rows="3" placeholder="Опишите вкус, подачу и атмосферу..." required></textarea>
+                    </div>
+                    <div class="hud-form-full d-flex gap-2 justify-content-end mt-2">
+                        <a asp-action="MyItems" class="split-btn split-btn-outline">Отмена</a>
+                        <button type="submit" class="split-btn">Опубликовать отзыв</button>
+                    </div>
+                </form>
+            }
+        </section>
+    </div>
+</div>
